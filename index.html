@@ -268,6 +268,7 @@
   .end-card .huge{font-family:'Pacifico',cursive;font-size:clamp(30px,9vw,56px);line-height:1.15;
     background:linear-gradient(135deg,var(--blue-4),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent;}
   .end-card p{color:var(--ink);margin:14px auto 0;max-width:40ch;font-size:15px;line-height:1.6;}
+  .credit{display:block;text-align:center;margin-top:46px;font-family:'Dancing Script',cursive;font-size:clamp(17px,4.4vw,22px);color:var(--blue-5);opacity:.85;}
   .heartbeat{display:inline-block;animation:beat 1.1s ease-in-out infinite;-webkit-background-clip:initial;background:none;color:initial;}
   @keyframes beat{0%,100%{transform:scale(1);}15%{transform:scale(1.25);}30%{transform:scale(1);}45%{transform:scale(1.2);}}
 
@@ -381,7 +382,6 @@
   <!-- Scene 5: open the letter -->
   <section class="scene" id="s5">
     <div class="inner">
-      <h2 class="script-title anim d1">Why I Love<br>Victoria</h2>
       <div class="envelope anim d2" id="envelope" onclick="openLetter()">
         <div class="env-body"></div>
         <div class="env-letter">💙</div>
@@ -620,12 +620,13 @@ const letter=[
  {t:"I have known Victoria since junior secondary school. She is the only one whom I have been friends with for the longest time. A decade plus of friendship, and I think that alone is worth appreciating."},
  {t:"I remember being in 200 level when Victoria would randomly call me and sometimes send me ₦2,000. Now, that might not sound like a lot of money, but I was a student, and every little support meant something to me. What made it even more special was that Victoria was not yet in school herself."},
  {t:"I have heard stories of people who become jealous of their friends simply because those friends are making progress in areas where they are still trying to find their footing. But Victoria was never that person. She never made me feel bad for being in school while she wasn’t. Instead, she encouraged me, checked up on me and celebrated me. I have never had to question whether Victoria is genuinely happy for me, and that is something I do not take for granted."},
+ {t:"And that is exactly why I was so unbelievably happy when she later gained admission. I celebrated her the way she had always celebrated me. Watching her push through, finish and now stand tall as a graduate fills me with so much pride. She did it, and she deserves every single bit of it."},
  {deco:"💙"},
  {t:"I love Victoria because she is someone I can talk to without worrying about being judged. I do not have to carefully construct my sentences or think twice about sharing something with her. I can just be myself. I know I must speak to her, regardless of how busy life gets."},
  {t:"I love that even though we have lived in different cities for most of the years since I left Calabar in 2020, we have managed to maintain our friendship. We have barely had the privilege of being in the same city for extended periods, but we have never allowed distance to completely get in the way."},
  {deco:"💙",anchor:"midway"},
  {t:"But, I must confess that Victoria has been using this geographical distance to replace me with other female friends. "},
- {img:"images/2.webp",cap:"you &amp; me<span class='cap-sub'>vs. your 'other friends'</span>"},
+ {img:"images/2.webp",cap:"<span class='cap-sub'>vs. your 'other friends'</span>"},
  {t:"This girl is always posting videos of her having a good time with her other female friends. Sometimes, I watch those videos and scream. I mean, who are all these girls? When did they become so comfortable? Why are they having so much fun with MY friend?"},
  {t:"Of course, I understand that she needs to have other friends. We do not live in the same city, lol. But let it be known that I am Victoria’s friend, and the rest of you are just side chicks. I do not share my friends. "},
  {deco:"✨"},
@@ -679,10 +680,11 @@ letter.forEach(item=>{
 const endWrap=document.createElement('div');
 endWrap.innerHTML=
  '<p class="sign">Happy birthday, My Love.<span class="sign-plain">I hope life is as kind to you as you have been to me.</span></p>'+
- '<div class="photo"><div class="polaroid" style="transform:rotate(2deg)"><img src="images/3.webp" alt="Victoria and me" loading="lazy"><div class="cap">always us</div></div></div>'+
+ '<div class="photo"><div class="polaroid" style="transform:rotate(2deg)"><img src="images/3.webp" alt="Victoria and me" loading="lazy"><div class="cap">&nbsp;</div></div></div>'+
  '<div class="end-card" id="end"><div class="huge">I love you, Victoria <span class="heartbeat">💙</span></div>'+
  '<p>I hope you experience beautiful things, find happiness in the little things, and get everything you have been working and praying for. I am always rooting for you.</p>'+
- '<div style="margin-top:22px;"><button class="btn" onclick="confetti(140);toast(\'Happy Birthday, best friend! 🎉\')">One more celebration 💙</button></div></div>';
+ '<div style="margin-top:22px;"><button class="btn" onclick="confetti(140);toast(\'Happy Birthday, best friend! 🎉\')">One more celebration 💙</button></div></div>'+
+ '<footer class="credit">made with love and sleepless nights by abundance</footer>';
 lb.appendChild(endWrap);
 
 /* reveal on scroll */
