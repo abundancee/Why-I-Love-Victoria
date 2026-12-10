@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for Victoria 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-1:#eaf1ff; --blue-2:#d6e4ff; --blue-3:#b9d2ff; --blue-4:#7aa7f7;
+    --blue-5:#3f73e3; --blue-6:#2b57d4; --navy:#1e3a8a; --ink:#24324f;
+    --soft:#f3f7ff; --shadow:rgba(40,80,170,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Quicksand',system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--blue-2),var(--blue-1) 45%,#fff);
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:28px 16px;color:var(--ink);
+  }
+
+  /* faint floating hearts */
+  .bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
+  .bg span{position:absolute;color:var(--blue-3);opacity:.28;font-size:26px;animation:drift 9s ease-in-out infinite;}
+  .bg span:nth-child(1){left:8%;top:14%;font-size:30px;animation-delay:0s;}
+  .bg span:nth-child(2){left:84%;top:10%;font-size:22px;animation-delay:1.2s;}
+  .bg span:nth-child(3){left:14%;top:76%;font-size:24px;animation-delay:2.1s;}
+  .bg span:nth-child(4){left:80%;top:72%;font-size:30px;animation-delay:.6s;}
+  .bg span:nth-child(5){left:50%;top:6%;font-size:18px;animation-delay:1.8s;}
+  .bg span:nth-child(6){left:46%;top:90%;font-size:20px;animation-delay:2.6s;}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-16px) rotate(6deg);}}
+
+  .flyer{
+    position:relative;z-index:1;width:min(460px,100%);
+    background:linear-gradient(170deg,#ffffff,var(--soft));
+    border:1px solid var(--blue-2);border-radius:34px;
+    box-shadow:0 40px 90px -40px var(--shadow);
+    padding:40px 34px 30px;text-align:center;overflow:hidden;
+  }
+  .flyer::before{
+    content:"";position:absolute;top:-70px;left:50%;transform:translateX(-50%);
+    width:260px;height:160px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(122,167,247,.35),transparent);
+  }
+
+  .ribbon{position:relative;font-size:40px;margin-bottom:6px;filter:drop-shadow(0 6px 10px rgba(40,80,170,.25));}
+  .kicker{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(22px,6vw,28px);color:var(--blue-5);}
+  .title{font-family:'Pacifico',cursive;font-size:clamp(34px,9vw,46px);line-height:1.08;color:var(--blue-6);margin:2px 0 4px;}
+  .title .name{
+    display:block;
+    background:linear-gradient(135deg,var(--blue-4),var(--navy));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{font-size:clamp(12px,3.4vw,15px);line-height:1.55;color:var(--ink);opacity:.85;white-space:nowrap;max-width:none;margin:10px auto 0;}
+
+  .qr-card{
+    margin:24px auto 10px;width:min(252px,70%);
+    background:#fff;border:1px solid var(--blue-2);border-radius:26px;
+    padding:18px 18px 14px;box-shadow:0 22px 46px -26px var(--shadow);
+  }
+  .qr-card img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:10px;}
+  .scan{
+    margin-top:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    font-size:12px;color:var(--blue-6);
+  }
+
+  .hint{font-size:13px;color:var(--blue-5);opacity:.9;margin-top:14px;}
+  .hint b{font-weight:700;}
+
+  .divider{height:1px;background:var(--blue-2);margin:22px 30px 0;}
+  .credit{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-5);opacity:.75;font-weight:500;}
+
+  .print-btn{
+    position:relative;z-index:1;margin-top:22px;
+    font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;
+    color:var(--blue-6);background:#fff;border:2px solid var(--blue-4);
+    padding:11px 24px;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .2s;
+    box-shadow:0 12px 26px -16px var(--shadow);
+  }
+  .print-btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px var(--shadow);}
+  .print-btn:disabled{opacity:.6;cursor:default;transform:none;}
+  .btn-row{position:relative;z-index:1;margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  .btn-row .print-btn{margin-top:0;}
+
+  @media print{
+    body{background:#fff;padding:0;}
+    .bg,.print-btn{display:none !important;}
+    .flyer{box-shadow:none;border:none;width:100%;max-width:520px;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span>💙</span><span>💙</span><span>💙</span><span>💙</span><span>💙</span><span>💙</span></div>
+
+  <div class="flyer">
+    <div class="ribbon">💙</div>
+    <h1 class="title"><span class="name">Victoria</span></h1>
+    <p class="lead">Someone made you something</p>
+
+    <div class="qr-card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtAAAALQAQMAAACDmdXfAAAABlBMVEX///8eOoprvulDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADuElEQVR4nO3cTY6jMBCGYaMsWOYIHIWjwdE4CkfoJQs0nrFdLpdNMpqWQia03m8TxbEfsyv5hzhHCCGEEEIIIeRnpPNNfjk3+N25yW/OtT/mLO4WPr4e9ICGhoaGhr4+vZZv7h5oFwbOrpfR0uDDXGHeSOe0w6GhoaGhod9Hx4E+NBdaGpyhpaETekq1cdX6OkNDQ0NDQ/9Y2um6sZTdOXyGXn96jEly0NDQ0NDQH0QPqV9fF0tpiIGGhoaGhv4EuqTQss9p13JxcvlxlwHtcGhoaGho6B9A14n0btaNnVxikbI7pHXjrhufTaChoaGhod9BP06WZK6y8alPk+lvBxoaGhoa+vPpwTdZW3rUOiwZDR2HL6n93pRdaGhoaGjok+h8KLgk6Usb5mp6e6vF60LStddcoKGhoaGh30Q7rY2b9hvMuZxdv/VpYD7Ks4+nT1YHGhoaGhr6enSusjHSEDNXAw9lNycML0P+dpkUGhoaGhr61bQLC7/NXFEp+5x3I9naeHiasisKDQ0NDQ19aTrmZgppnmvyJUtqiKOH+pqL9HY6BBoaGhoa+k103OccU3Pzj2CylTmanVBZJu46+Zp6lN7Q0NDQ0NDn07mfLO7srRY5iyvbmr1OKDuh95qe60eGhoaGhoa+JJ0zplXhXUfHfkrvZiGZL3jGyKWYJSntjU9oaGhoaOjzaLtuLJlMsZRs6WyvWVke5oKGhoaGhr46LenTnmpMrrKhvasbhiTtOm4I7U/ehoCGhoaGhj6JzgPtpcs1fIok1zJvuq0pt1pyj0OgoaGhoaHfRK+6UpNbLYPpV2hd3DWS9N5MOYWGhoaGhr467XTn0p4BFmlJfXsz8JZ6l1cWernmAg0NDQ0N/U46xudYOp/LzYkuG59TaLWV9LjxCQ0NDQ0NfVH6JpX1+SsLez1EGsorC0/LLjQ0NDQ09Kl0jG58Hm61eK2NMaNvEp9selwboaGhoaGhX08/ymDGSOdycrfqXPpjJ9cym9oIDQ0NDQ19SbrzTUrZ3Z7Pu1SHgpk+bnxCQ0NDQ0OfR6/mq72WuaWd0JibeWWhpNTGmLl+CGhoaGho6OvShz3VTOsrC87U4U4bbLZ/3K6FhoaGhoY+lZZbLfb/viIt8x6ODfODQENDQ0ND/1daFncxiy7uQm9n/xFMJn8UaGhoaGjo69Il5cZnfAlBGmrJy7pRq+y39lShoaGhoaFfRNeJha7cwmxO7rQ25oQHiZNvjzY+oaGhoaGhr0cTQgghhBBCCCFP8hvQ1fOzTzEAvQAAAABJRU5ErkJggg==" alt="QR code to open Victoria's surprise">
+      <div class="scan">scan me</div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="credit">made with love</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="print-btn" id="dlBtn" onclick="downloadFlyer()">⬇️ Download as image</button>
+    <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+  </div>
+
+  <canvas id="flyerCanvas" style="display:none"></canvas>
+
+<script>
+async function renderFlyerCanvas(){
+  const S=2, W=760, H=840;
+  const cv=document.getElementById('flyerCanvas');
+  cv.width=W*S; cv.height=H*S;
+  const ctx=cv.getContext('2d');
+  ctx.setTransform(S,0,0,S,0,0);
+  ctx.textBaseline='alphabetic';
+  const cx=W/2;
+
+  // ensure fonts are ready so canvas text uses them
+  try{
+    await Promise.all([
+      document.fonts.load('56px Pacifico'),
+      document.fonts.load('500 22px Quicksand'),
+      document.fonts.load('700 16px Quicksand')
+    ]);
+    await document.fonts.ready;
+  }catch(e){}
+
+  function rr(x,y,w,h,rad){ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();}
+
+  // background
+  const bg=ctx.createLinearGradient(0,0,W*0.4,H);
+  bg.addColorStop(0,'#d6e4ff'); bg.addColorStop(.45,'#eaf1ff'); bg.addColorStop(1,'#ffffff');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  // card
+  const cardX=30,cardY=30,cardW=W-60,cardH=H-60;
+  const cg=ctx.createLinearGradient(0,cardY,0,cardY+cardH);
+  cg.addColorStop(0,'#ffffff'); cg.addColorStop(1,'#f3f7ff');
+  rr(cardX,cardY,cardW,cardH,34); ctx.fillStyle=cg; ctx.fill();
+  ctx.lineWidth=1; ctx.strokeStyle='#d6e4ff'; ctx.stroke();
+
+  ctx.textAlign='center';
+
+  // heart
+  ctx.font='44px serif';
+  ctx.fillText('💙', cx, 132);
+
+  // name (gradient)
+  ctx.font='56px Pacifico';
+  const vw=ctx.measureText('Victoria').width;
+  const tg=ctx.createLinearGradient(cx-vw/2,0,cx+vw/2,0);
+  tg.addColorStop(0,'#7aa7f7'); tg.addColorStop(1,'#1e3a8a');
+  ctx.fillStyle=tg; ctx.fillText('Victoria', cx, 215);
+
+  // subtitle (one line, auto-fit)
+  const sub='Someone made you something';
+  let fs=22;
+  for(; fs>11; fs--){ ctx.font='500 '+fs+'px Quicksand'; if(ctx.measureText(sub).width<=cardW-70) break; }
+  ctx.fillStyle='#24324f'; ctx.globalAlpha=.85;
+  ctx.fillText(sub, cx, 272); ctx.globalAlpha=1;
+
+  // QR card
+  const qCardW=320,qCardH=372,qCardX=cx-qCardW/2,qCardY=306;
+  rr(qCardX,qCardY,qCardW,qCardH,26); ctx.fillStyle='#ffffff'; ctx.fill();
+  ctx.strokeStyle='#d6e4ff'; ctx.stroke();
+
+  // QR image (reuse the already-loaded one)
+  const qrImg=document.querySelector('.qr-card img');
+  if(!qrImg.complete){ await new Promise(r=>{qrImg.onload=r;qrImg.onerror=r;}); }
+  const qs=272, qx=cx-qs/2, qy=qCardY+24;
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(qrImg, qx, qy, qs, qs);
+  ctx.imageSmoothingEnabled=true;
+
+  // scan me
+  ctx.font='700 16px Quicksand'; ctx.fillStyle='#2b57d4';
+  if('letterSpacing' in ctx) ctx.letterSpacing='4px';
+  ctx.fillText('SCAN ME', cx, qy+qs+40);
+  if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+
+  // divider
+  ctx.strokeStyle='#d6e4ff'; ctx.lineWidth=1;
+  const dy=qCardY+qCardH+52;
+  ctx.beginPath(); ctx.moveTo(cx-130,dy); ctx.lineTo(cx+130,dy); ctx.stroke();
+
+  // credit
+  ctx.font='500 13px Quicksand'; ctx.fillStyle='#3f73e3'; ctx.globalAlpha=.8;
+  if('letterSpacing' in ctx) ctx.letterSpacing='3px';
+  ctx.fillText('MADE WITH LOVE', cx, dy+34);
+  if('letterSpacing' in ctx) ctx.letterSpacing='0px'; ctx.globalAlpha=1;
+
+  return cv;
+}
+
+async function downloadFlyer(){
+  const btn=document.getElementById('dlBtn');
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent='Preparing…';
+  try{
+    const cv=await renderFlyerCanvas();
+    const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+    if(!blob) throw new Error('render failed');
+    const downloads=(window.claude&&claude.use)?await claude.use('downloads'):null;
+    if(downloads){
+      await downloads.save({filename:'for-victoria-flyer.png', data:blob});
+    }else{
+      // fallback when opened outside the artifact viewer
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.download='for-victoria-flyer.png'; a.href=url;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+  }catch(e){
+    if(!(e&&e.code==='declined')) alert('Could not save the image — you can use Print instead.');
+  }
+  finally{ btn.disabled=false; btn.textContent=label; }
+}
+</script>
+</body>
+</html>
